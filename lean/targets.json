@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-235450-3293-AlikhaniGhanbariDehghanizadehEllipticSomborEnergyInteger",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove or refute the assertion that for every finite simple graph $G$ and every integer $z\\in\\mathbb{Z}$, its elliptic Sombor energy satisfies $E_{\\mathrm{ESO}}(G)\\ne z$.",
+          "title": "Nonintegrality of elliptic Sombor energy (Alikhani–Ghanbari–Dehghanizadeh, Conjecture 3.9)",
+          "value": "The conjecture asks whether the degree-weighted spectrum defining elliptic Sombor energy can have an integral sum of absolute eigenvalues."
+        },
+        "zh": {
+          "statement": "证明或否证下列断言。对每个有限简单图 $G$ 及每个整数 $z\\in\\mathbb{Z}$，椭圆 Sombor 能量均满足 $E_{\\mathrm{ESO}}(G)\\ne z$。",
+          "title": "Alikhani–Ghanbari–Dehghanizadeh 椭圆 Sombor 能量非整数猜想（猜想 3.9）",
+          "value": "该猜想考察由顶点度数加权的椭圆 Sombor 矩阵，其特征值绝对值之和能否为整数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Saeid Alikhani",
+          "Nima Ghanbari",
+          "Mohammad Ali Dehghanizadeh"
+        ],
+        "locator": "Section 3, Conjecture 3.9, printed and PDF p. 12. “There is no graph with integer-valued elliptic Sombor energy.” Section 1, printed and PDF pp. 1–2. The opening paragraph on p. 1 fixes the simple graph and vertex degrees. The displayed formulas on p. 2 define the elliptic Sombor matrix, its spectrum and its energy.",
+        "path": "README.md",
+        "prior_credit": "Alikhani, Ghanbari and Dehghanizadeh introduced the elliptic Sombor matrix and energy in Section 1 and posed Conjecture 3.9. The cited TrureTuring declaration refutes the universal assertion with a connected seven-vertex simple graph consisting of two four-cycles meeting at one vertex, whose elliptic Sombor energy is 144.",
+        "revision": "d8fbac20ddb9ebbff575ab12dbc6df9c59d47440",
+        "sha256": "64de7ad26c319969e290eb7d65ee35b12dcbe82cf54ce6c1116f097c623d765d"
+      },
+      "state": "preparing",
+      "target_digest": "b23e3bd789753409c14c08530867d08cb5b6b17a5cd0c5f90e8252808afe4d98"
+    }
+  }
 }
