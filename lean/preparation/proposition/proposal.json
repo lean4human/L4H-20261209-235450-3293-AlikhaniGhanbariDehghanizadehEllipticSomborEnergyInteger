@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite simple undirected graph with vertex set $\\{v_1,\\ldots,v_n\\}$. For each $i$, let $d_i$ be the degree of $v_i$ and write $v_i\\sim v_j$ for adjacency.",
+      "id": "finite-simple-graph-and-degrees",
+      "lean_fragment": "noncomputable def EllipticSomborConjecture39.ellipticSomborMatrix {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] :\n    Matrix (Fin n) (Fin n) ℝ :=\n  fun i j => if G.Adj i j then\n    ((G.degree i : ℝ) + (G.degree j : ℝ)) *\n      Real.sqrt ((G.degree i : ℝ) ^ 2 + (G.degree j : ℝ) ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n(A_{\\mathrm{ESO}}(G))_{ij}=\n\\begin{cases}\n(d_i+d_j)\\sqrt{d_i^2+d_j^2} & v_i\\sim v_j,\\\\\n0 & v_i\\not\\sim v_j.\n\\end{cases}\n$$",
+      "id": "elliptic-sombor-matrix",
+      "lean_fragment": "noncomputable def EllipticSomborConjecture39.ellipticSomborMatrix {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] :\n    Matrix (Fin n) (Fin n) ℝ :=\n  fun i j => if G.Adj i j then\n    ((G.degree i : ℝ) + (G.degree j : ℝ)) *\n      Real.sqrt ((G.degree i : ℝ) ^ 2 + (G.degree j : ℝ) ^ 2)\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\lambda_1,\\ldots,\\lambda_n$ be its real eigenvalues counted with multiplicity. Define the elliptic Sombor energy by\n\n$$\nE_{\\mathrm{ESO}}(G)=\\sum_{i=1}^{n}|\\lambda_i|.\n$$",
+      "id": "elliptic-sombor-energy",
+      "lean_fragment": "    (hA : (EllipticSomborConjecture39.ellipticSomborMatrix G).IsHermitian) (z : ℤ),\n    (∑ i, |hA.eigenvalues i|) ≠ (z : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or refute the assertion that for every finite simple graph $G$ and every integer $z\\in\\mathbb{Z}$, its elliptic Sombor energy satisfies $E_{\\mathrm{ESO}}(G)\\ne z$.",
+      "id": "universal-nonintegrality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\n    (hA : (EllipticSomborConjecture39.ellipticSomborMatrix G).IsHermitian) (z : ℤ),\n    (∑ i, |hA.eigenvalues i|) ≠ (z : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d8fbac20ddb9ebbff575ab12dbc6df9c59d47440",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses universal nonintegrality for the real matrix defined in Section 1. The pinned TrureTuring result supplies a formal counterexample on seven vertices of energy 144.",
+      "credit": "Saeid Alikhani, Nima Ghanbari and Mohammad Ali Dehghanizadeh define the matrix and energy and pose Conjecture 3.9 in 2024. The cited TrureTuring contributors supply the formal refutation.",
+      "motivation": "The authors ask whether the sum of absolute eigenvalues of their degree-weighted elliptic Sombor matrix can ever be an integer.",
+      "statement": "Prove or refute the assertion that for every finite simple graph $G$ and every integer $z\\in\\mathbb{Z}$, its elliptic Sombor energy satisfies $E_{\\mathrm{ESO}}(G)\\ne z$.",
+      "title": "Nonintegrality of elliptic Sombor energy (Alikhani–Ghanbari–Dehghanizadeh, Conjecture 3.9)"
+    },
+    "zh": {
+      "contribution": "Lean 目标采用第 1 节的实矩阵定义，表述对所有有限简单图的非整数性。固定的 TrureTuring 声明给出七顶点图，其椭圆 Sombor 能量为 144。",
+      "credit": "Saeid Alikhani、Nima Ghanbari 和 Mohammad Ali Dehghanizadeh 于 2024 年定义该矩阵与能量并提出猜想 3.9。形式化否证归功于所引 TrureTuring 贡献者。",
+      "motivation": "论文提出的问题是，按顶点度数加权的椭圆 Sombor 矩阵，其全部特征值的绝对值之和能否取整数。",
+      "statement": "证明或否证下列断言。对每个有限简单图 $G$ 及每个整数 $z\\in\\mathbb{Z}$，椭圆 Sombor 能量均满足 $E_{\\mathrm{ESO}}(G)\\ne z$。",
+      "title": "Alikhani–Ghanbari–Dehghanizadeh 椭圆 Sombor 能量非整数猜想（猜想 3.9）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-235450-3293-AlikhaniGhanbariDehghanizadehEllipticSomborEnergyInteger",
+  "review_scope": {
+    "boundary_cases": "The frozen target admits order zero and graphs with isolated vertices. The empty index set gives an empty sum and the nonadjacency branch gives zero entries, including on the diagonal.",
+    "correspondence": {
+      "conclusion": "For every such graph and every integer z, the real sum of absolute elliptic Sombor eigenvalues differs from the real image of z.",
+      "correspondence": "Fin n indexes the n vertices and the full eigenvalue list. SimpleGraph supplies symmetric loopless adjacency, and the real entries and absolute values reproduce Section 1.",
+      "definitions": "Section 1 on pages 1 and 2 fixes vertex degrees and adjacency and defines the real weighted matrix and the sum of absolute eigenvalues counted with multiplicity.",
+      "hypotheses": "Graphs are finite, simple and undirected. Decidable adjacency enables the matrix conditional, and matrix symmetry supplies the Hermitian proof used to index the spectrum.",
+      "reviewer": "site-review-kpSrcqm-IMgYNsgp7iRtWenmJ2dTuq6QjDt9VMbMH7c",
+      "scope": "The target covers all finite simple graphs in the written conjecture, including disconnected graphs, and preserves the universal nonintegrality assertion. The paper gives no explicit lower bound on the order.",
+      "source_statement": "Conjecture 3.9 in Section 3 on printed and PDF page 12 asserts that there is no graph with integer-valued elliptic Sombor energy."
+    },
+    "dependencies": "The frozen target imports Mathlib matrix spectrum and finite simple graphs. The separately pinned TrureTuring theorem provides the refutation of the resulting proposition.",
+    "domains": "Graph order ranges over natural numbers, vertices and eigenvalue positions over Fin n, matrix entries and the eigenvalue sum over the reals, and candidate integer energies over the integers.",
+    "nonvacuity": "Every finite simple graph can be labeled by Fin n and equipped with decidable adjacency. Symmetric adjacency and the symmetric weight give a real symmetric matrix and hence a Hermitian witness.",
+    "preparer": "site-publication-d8fbac20ddb9ebbff575ab12dbc6df9c59d47440",
+    "reviewer": "site-review-kpSrcqm-IMgYNsgp7iRtWenmJ2dTuq6QjDt9VMbMH7c",
+    "source_sha256": "64de7ad26c319969e290eb7d65ee35b12dcbe82cf54ce6c1116f097c623d765d",
+    "target_digest": "b23e3bd789753409c14c08530867d08cb5b6b17a5cd0c5f90e8252808afe4d98"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Saeid Alikhani",
+      "Nima Ghanbari",
+      "Mohammad Ali Dehghanizadeh"
+    ],
+    "locator": "Section 3, Conjecture 3.9, printed and PDF p. 12. “There is no graph with integer-valued elliptic Sombor energy.” Section 1, printed and PDF pp. 1–2. The opening paragraph on p. 1 fixes the simple graph and vertex degrees. The displayed formulas on p. 2 define the elliptic Sombor matrix, its spectrum and its energy.",
+    "path": "README.md",
+    "prior_credit": "Alikhani, Ghanbari and Dehghanizadeh introduced the elliptic Sombor matrix and energy in Section 1 and posed Conjecture 3.9. The cited TrureTuring declaration refutes the universal assertion with a connected seven-vertex simple graph consisting of two four-cycles meeting at one vertex, whose elliptic Sombor energy is 144.",
+    "revision": "d8fbac20ddb9ebbff575ab12dbc6df9c59d47440",
+    "sha256": "64de7ad26c319969e290eb7d65ee35b12dcbe82cf54ce6c1116f097c623d765d"
+  },
+  "source_digest": "64de7ad26c319969e290eb7d65ee35b12dcbe82cf54ce6c1116f097c623d765d",
+  "sources": {
+    "README.md": {
+      "sha256": "64de7ad26c319969e290eb7d65ee35b12dcbe82cf54ce6c1116f097c623d765d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Spectrum\nimport Mathlib.Combinatorics.SimpleGraph.Finite\n\nopen scoped Matrix BigOperators\n\n/-- The elliptic Sombor matrix defined in Section 1, p. 2. -/\nnoncomputable def EllipticSomborConjecture39.ellipticSomborMatrix {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] :\n    Matrix (Fin n) (Fin n) ℝ :=\n  fun i j => if G.Adj i j then\n    ((G.degree i : ℝ) + (G.degree j : ℝ)) *\n      Real.sqrt ((G.degree i : ℝ) ^ 2 + (G.degree j : ℝ) ^ 2)\n    else 0\n\n/-- Conjecture 3.9 of Alikhani, Ghanbari and Dehghanizadeh (arXiv:2404.18622v1). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\n    (hA : (EllipticSomborConjecture39.ellipticSomborMatrix G).IsHermitian) (z : ℤ),\n    (∑ i, |hA.eigenvalues i|) ≠ (z : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "b23e3bd789753409c14c08530867d08cb5b6b17a5cd0c5f90e8252808afe4d98"
+  },
+  "target_id": "proposition"
+}

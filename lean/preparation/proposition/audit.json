@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin 0 is allowed by the target. Isolated vertices have degree zero and loops are excluded by the definition of SimpleGraph.",
+      "clause": "finite-simple-graph-and-degrees",
+      "conclusion": "Fin n indexes the vertices in the manuscript. Their degrees and adjacency are the ones used in the real matrix entries.",
+      "definitions": "SimpleGraph encodes undirected loopless adjacency. The finite graph degree counts neighbors, and G.Adj i j expresses the paper’s vertex adjacency.",
+      "dependencies": "Mathlib.Combinatorics.SimpleGraph.Finite provides finite degrees for the Mathlib simple graph and its finite vertex type.",
+      "hypotheses": "The adjacency instance supplies the decisions needed to compute the finite degree and choose a matrix entry. Finite simple graphs admit these decisions.",
+      "nonvacuity": "Finite graphs of each order can be indexed by Fin n, and adjacency can be made decidable classically on the finite vertex type.",
+      "quantifiers": "The graph ranges over SimpleGraph (Fin n) for every natural number n. Its degree and adjacency are evaluated at all vertex indices.",
+      "scope_and_credit": "The graph and degree conventions come from Section 1, printed and PDF page 1 of the 2024 paper by Alikhani, Ghanbari and Dehghanizadeh.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The graph is loopless, so its diagonal entries are zero. A vertex without neighbors contributes a zero row and column.",
+      "clause": "elliptic-sombor-matrix",
+      "conclusion": "The two branches of the conditional recover the displayed elliptic Sombor matrix, with the degree sum multiplying the entire square root.",
+      "definitions": "An adjacent entry is the real product of the degree sum and the square root of the sum of squared degrees. The other branch is real zero.",
+      "dependencies": "The definition uses Mathlib finite graph degrees, the real square root, and a real matrix on two copies of the finite vertex index type.",
+      "hypotheses": "The matrix construction uses decidable adjacency, and the symmetry of adjacency and of the degree expression ensures real symmetry.",
+      "nonvacuity": "The matrix construction gives an entry for every index pair in every finite simple graph, including graphs with at least one adjacent pair.",
+      "quantifiers": "For a finite simple graph on Fin n the matrix entry is defined for every ordered pair of vertices i and j.",
+      "scope_and_credit": "Section 1 on page 2 gives the elliptic Sombor matrix credited to the paper’s authors. The degree-sum factor is part of this definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The use of all indices retains any zero eigenvalues and defines the sum at order zero by the empty finite sum convention.",
+      "clause": "elliptic-sombor-energy",
+      "conclusion": "The real expression on the left of the inequality is the elliptic Sombor energy in Section 1, retaining repeated and zero eigenvalues.",
+      "definitions": "The Hermitian matrix provides a real eigenvalue at each index, counted with multiplicity. Energy sums the individual absolute values.",
+      "dependencies": "Mathlib.Analysis.Matrix.Spectrum gives the finite indexed eigenvalues of a Hermitian matrix, and the finite sum notation uses BigOperators.",
+      "hypotheses": "Symmetry of the real matrix supplies the IsHermitian evidence needed by Mathlib to name its real eigenvalue family.",
+      "nonvacuity": "The matrix of every allowed graph is real symmetric, so the required Hermitian evidence is available and the eigenvalue sum is defined.",
+      "quantifiers": "The sum traverses every index of Fin n once, so it includes all n entries of the eigenvalue list for the specified graph.",
+      "scope_and_credit": "The energy and the eigenvalue multiplicities are those of Section 1 on page 2. Reordering the eigenvalue list preserves its absolute sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All integer signs and zero are included. The proposition admits disconnected and edgeless graphs, and its order quantifier admits zero.",
+      "clause": "universal-nonintegrality",
+      "conclusion": "The universal inequality against every integer expresses the original claim that there is no finite simple graph with integer elliptic Sombor energy.",
+      "definitions": "The energy is the absolute eigenvalue sum for the elliptic Sombor matrix. Integer-valued means equal to the real image of some integer.",
+      "dependencies": "The target uses the frozen matrix definition and Mathlib spectrum. The pinned upstream theorem is used for the separate disproof, with the same target body.",
+      "hypotheses": "Decidable adjacency and a Hermitian proof provide the finite matrix and its spectrum for each graph. Simplicity is the graph condition from Section 1.",
+      "nonvacuity": "Finite simple graphs with edges admit the required adjacency decision and Hermitian witness. The registered disproof uses such a graph of order seven.",
+      "quantifiers": "For every natural order n, every finite simple graph on Fin n and every integer z, the target compares the real energy with the real image of z.",
+      "scope_and_credit": "Alikhani, Ghanbari and Dehghanizadeh pose Conjecture 3.9 on page 12. The cited TrureTuring result is a later formal refutation of the full assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "aed0452b27903a989a55266e8a571e841da825328cb5e9321312a7107856e3bc",
+  "repository": "lean4human/L4H-20261209-235450-3293-AlikhaniGhanbariDehghanizadehEllipticSomborEnergyInteger",
+  "reviewer_operation": "site-review-kpSrcqm-IMgYNsgp7iRtWenmJ2dTuq6QjDt9VMbMH7c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 1 on printed and PDF pages 1 and 2 defines the finite simple graph, its degree and adjacency, the piecewise real elliptic Sombor matrix, and the sum of absolute real eigenvalues counted with multiplicity. Section 3 on page 12 states Conjecture 3.9 as universal nonintegrality. The frozen manuscript and Lean fragments cover each definition and the full assertion, including comparison with every integer. The cubic graph investigation on page 3 is addressed in Section 3, and the closing Section 4 on page 12 adds no further question.",
+  "source_digest": "64de7ad26c319969e290eb7d65ee35b12dcbe82cf54ce6c1116f097c623d765d",
+  "target_id": "proposition"
+}
