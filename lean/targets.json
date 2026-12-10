@@ -24,6 +24,30 @@
           "value": "该猜想考察由顶点度数加权的椭圆 Sombor 矩阵，其特征值绝对值之和能否为整数。"
         }
       },
+      "review": {
+        "boundary_cases": "The frozen target admits order zero and graphs with isolated vertices. The empty index set gives an empty sum and the nonadjacency branch gives zero entries, including on the diagonal.",
+        "correspondence": {
+          "conclusion": "For every such graph and every integer z, the real sum of absolute elliptic Sombor eigenvalues differs from the real image of z.",
+          "correspondence": "Fin n indexes the n vertices and the full eigenvalue list. SimpleGraph supplies symmetric loopless adjacency, and the real entries and absolute values reproduce Section 1.",
+          "definitions": "Section 1 on pages 1 and 2 fixes vertex degrees and adjacency and defines the real weighted matrix and the sum of absolute eigenvalues counted with multiplicity.",
+          "hypotheses": "Graphs are finite, simple and undirected. Decidable adjacency enables the matrix conditional, and matrix symmetry supplies the Hermitian proof used to index the spectrum.",
+          "reviewer": "site-review-kpSrcqm-IMgYNsgp7iRtWenmJ2dTuq6QjDt9VMbMH7c",
+          "scope": "The target covers all finite simple graphs in the written conjecture, including disconnected graphs, and preserves the universal nonintegrality assertion. The paper gives no explicit lower bound on the order.",
+          "source_statement": "Conjecture 3.9 in Section 3 on printed and PDF page 12 asserts that there is no graph with integer-valued elliptic Sombor energy."
+        },
+        "dependencies": "The frozen target imports Mathlib matrix spectrum and finite simple graphs. The separately pinned TrureTuring theorem provides the refutation of the resulting proposition.",
+        "domains": "Graph order ranges over natural numbers, vertices and eigenvalue positions over Fin n, matrix entries and the eigenvalue sum over the reals, and candidate integer energies over the integers.",
+        "evidence": {
+          "audit_sha256": "fc14b9da67211a6eeedae21b402a444513a289e884bd73ac636940ce16ffcd44",
+          "owner_pull_request": 1,
+          "proposal_sha256": "aed0452b27903a989a55266e8a571e841da825328cb5e9321312a7107856e3bc"
+        },
+        "nonvacuity": "Every finite simple graph can be labeled by Fin n and equipped with decidable adjacency. Symmetric adjacency and the symmetric weight give a real symmetric matrix and hence a Hermitian witness.",
+        "preparer": "site-publication-d8fbac20ddb9ebbff575ab12dbc6df9c59d47440",
+        "reviewer": "site-review-kpSrcqm-IMgYNsgp7iRtWenmJ2dTuq6QjDt9VMbMH7c",
+        "source_sha256": "64de7ad26c319969e290eb7d65ee35b12dcbe82cf54ce6c1116f097c623d765d",
+        "target_digest": "b23e3bd789753409c14c08530867d08cb5b6b17a5cd0c5f90e8252808afe4d98"
+      },
       "source": {
         "authors": [
           "Saeid Alikhani",
@@ -36,7 +60,7 @@
         "revision": "d8fbac20ddb9ebbff575ab12dbc6df9c59d47440",
         "sha256": "64de7ad26c319969e290eb7d65ee35b12dcbe82cf54ce6c1116f097c623d765d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b23e3bd789753409c14c08530867d08cb5b6b17a5cd0c5f90e8252808afe4d98"
     }
   }
